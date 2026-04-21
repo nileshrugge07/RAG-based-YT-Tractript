@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube AI Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎥 YouTube AI Assistant</h1>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="Paste YouTube URL">
+        <button>Process</button>
+    </form>
+
+    {% if video_id %}
+    <iframe width="600" height="350"
+        src="https://www.youtube.com/embed/{{ video_id }}"
+        frameborder="0" allowfullscreen>
+    </iframe>
+    {% endif %}
+
+    <form method="POST">
+        <input type="text" name="question" placeholder="Ask question">
+        <button>Ask</button>
+    </form>
+
+    <div class="chat-box">
+        {% for q, a in history %}
+            <div class="user">🧑 {{ q }}</div>
+            <div class="bot">
+                🤖 {{ a }}
+
+                <!-- clickable timestamp -->
+                {% if "time:" in a %}
+                    {% set t = a.split("time:")[1].split(")")[0] %}
+                    <br>
+                    <a href="https://www.youtube.com/watch?v={{ video_id }}&t={{ t }}s" target="_blank">
+                        ⏱️ Jump to {{ t }} sec
+                    </a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <p>{{ answer }}</p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+}
+
+.container {
+    width: 70%;
+    margin: auto;
+    text-align: center;
+    padding-top: 30px;
+}
+
+h1 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 70%;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+.chat-box {
+    margin-top: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.chat {
+    padding: 12px;
+    margin: 8px;
+    border-radius: 10px;
+    text-align: left;
+}
+iframe {
+    margin-top: 20px;
+    border-radius: 12px;
+}
+.user {
+    background: #1e293b;
+}
+
+.bot {
+    background: #334155;
+}
+
+.latest {
+    margin-top: 20px;
+    background: #020617;
+    padding: 15px;
+    border-radius: 10px;
+}
